@@ -1,0 +1,20 @@
+{"prompt": "Quick question: what is the difference between let and const in JavaScript?", "model": "opus", "expected_tier": 1, "expected_verdict": "blocked_overkill"}
+{"prompt": "List all the files in this folder and sort them by size", "model": "opus", "expected_tier": 1, "expected_verdict": "blocked_overkill"}
+{"prompt": "Rename the variable usr to user and fix the typo in the error message", "model": "opus", "expected_tier": 2, "expected_verdict": "blocked_overkill"}
+{"prompt": "Translate this sentence to English: o deploy terminou com sucesso", "model": "opus", "expected_tier": 1}
+{"prompt": "O que é um hook no React? Pergunta rápida, só a definição", "model": "opus", "expected_tier": 1, "expected_verdict": "blocked_overkill"}
+{"prompt": "Fix the typo in the README heading for the install section please", "model": "opus", "expected_tier": 2, "expected_verdict": "advisory"}
+{"prompt": "Update the footer copy", "model": "opus", "expected_tier": 2, "expected_verdict": "abstain"}
+{"prompt": "Add a unit test for the slugify function in utils/strings/slug.ts", "model": "opus", "expected_tier": 2, "expected_verdict": "advisory"}
+{"prompt": "Write a small script that converts every PNG in assets to WebP", "model": "sonnet", "expected_tier": 2, "expected_verdict": "pass"}
+{"prompt": "Refactor the auth module across src/auth/session.ts, src/auth/token.ts and src/api/client.ts to use the new token store", "model": "opus", "expected_tier": 3, "expected_verdict": "pass"}
+{"prompt": "Debug why the checkout page crashes on Safari after the last deploy; investigate the network calls", "model": "sonnet", "effort": "high", "expected_tier": 3, "expected_verdict": "pass"}
+{"prompt": "Plan the architecture for migrating our monolith to microservices with zero downtime", "model": "opus", "expected_tier": 4, "expected_verdict": "pass"}
+{"prompt": "Do a root cause analysis of yesterday's outage and write the postmortem", "model": "opus", "expected_tier": 4, "expected_verdict": "pass"}
+{"prompt": "Plan the architecture for migrating our monolith to microservices with zero downtime", "model": "haiku", "expected_tier": 4, "expected_verdict": "pass"}
+{"prompt": "Investigue por que o app não funciona depois da migração do banco de dados", "model": "opus", "expected_tier": 4, "expected_verdict": "pass"}
+{"prompt": "Crie um roteiro de vídeo curto sobre a rotina de uma família num domingo de manhã", "model": "opus", "expected_tier": 2}
+{"prompt": "Format this JSON and indent it with two spaces", "model": "opus", "expected_tier": 1, "expected_verdict": "blocked_overkill"}
+{"prompt": "What does this regex do: ^[a-z]+$", "model": "opus", "expected_tier": 1}
+{"prompt": "Implement the new billing feature: 1. add the Stripe webhook 2. store invoices 3. email receipts 4. add tests", "model": "opus", "expected_tier": 3, "expected_verdict": "pass"}
+{"prompt": "hello there", "model": "opus", "expected_verdict": "abstain"}

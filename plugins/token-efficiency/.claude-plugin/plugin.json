@@ -1,0 +1,12 @@
+{
+  "name": "token-efficiency",
+  "description": "Local, zero-token model preflight: flags trivial tasks running on expensive models (and, opt-in, heavy tasks on light ones) before they start.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Éverton Bomfim"
+  },
+  "homepage": "https://github.com/evertonbomfim/claude-toolkit",
+  "repository": "https://github.com/evertonbomfim/claude-toolkit",
+  "license": "MIT",
+  "keywords": ["cost", "models", "hooks", "productivity"]
+}

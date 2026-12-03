@@ -1,0 +1,24 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-toolkit",
+  "metadata": {
+    "description": "Éverton Bomfim's Claude Code plugins."
+  },
+  "owner": {
+    "name": "Éverton Bomfim"
+  },
+  "plugins": [
+    {
+      "name": "token-efficiency",
+      "description": "Local, zero-token model preflight: flags trivial tasks running on expensive models (and, opt-in, heavy tasks on light ones) before they start.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Éverton Bomfim"
+      },
+      "source": "./plugins/token-efficiency",
+      "category": "productivity",
+      "homepage": "https://github.com/evertonbomfim/claude-toolkit",
+      "tags": ["cost", "models", "hooks", "productivity"]
+    }
+  ]
+}

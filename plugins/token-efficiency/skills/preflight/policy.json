@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "languages": ["en", "pt"],
+  "evaluation": {
+    "first_prompt_only": true,
+    "min_words": 3,
+    "max_prompts_considered": 5
+  },
+  "thresholds": {
+    "block_min_delta": 2,
+    "block_min_confidence": 2,
+    "block_min_trivial_hits": 2,
+    "advisory_min_delta": 2,
+    "advisory_min_confidence": 1,
+    "abstain_below_words": 8,
+    "default_task_tier": 2
+  },
+  "underpowered": {
+    "enabled": false,
+    "min_delta": 2,
+    "min_confidence": 2,
+    "min_complexity_hits": 2
+  },
+  "override_tokens": ["!keep", "--keep-model"],
+  "model_tiers": {
+    "aliases": {
+      "opusplan": "sonnet",
+      "best": "opus"
+    },
+    "families": {
+      "haiku": {"tier": 1, "effort": {}, "thinking_tier": 1},
+      "sonnet": {
+        "tier": 2,
+        "effort": {"low": 2, "medium": 3, "high": 3, "xhigh": 3, "max": 3},
+        "thinking_tier": 3
+      },
+      "opus": {"tier": 4, "effort": {"low": 3}, "thinking_tier": 4},
+      "fable": {"tier": 4, "effort": {}, "thinking_tier": 4}
+    }
+  },
+  "recommendations": {
+    "1": {"model": "haiku", "note": ""},
+    "2": {"model": "sonnet", "note": "default or low effort"},
+    "3": {"model": "sonnet", "note": "medium/high effort or thinking"},
+    "4": {"model": "opus", "note": "high effort / thinking"}
+  },
+  "keyword_groups": {
+    "trivial": {
+      "tier": 1,
+      "terms": {
+        "en": [
+          "typo*", "spelling", "rename*", "reformat*", "format*", "indent*", "whitespace",
+          "capitaliz*", "lowercase", "uppercase", "what is", "what's", "what are", "what does",
+          "how do i", "how many", "list", "list all", "show me", "translate*", "convert",
+          "count", "sort", "quick question", "simple", "trivial", "one liner", "one line",
+          "minor", "tiny", "remind me", "define", "definition", "synonym*", "bump the version"
+        ],
+        "pt": [
+          "erro de digitacao", "ortografia", "renome*", "formata*", "indenta*", "maiuscul*",
+          "minuscul*", "o que e", "o que sao", "o que significa", "qual e", "quantos", "quantas",
+          "lista", "listar", "liste", "mostra", "mostre", "traduz*", "traduc*", "convert*",
+          "contar", "ordena*", "pergunta rapida", "simples", "trivial", "rapidinho", "rapidinha",
+          "uma linha", "pequen*", "defina", "definicao", "sinonimo*"
+        ]
+      }
+    },
+    "localized": {
+      "tier": 2,
+      "terms": {
+        "en": [
+          "unit test*", "add a test", "write a test", "small script", "script", "function",
+          "docstring*", "readme", "docs", "documentation", "comment*", "regex", "css", "style*",
+          "tweak*", "adjust*", "update the", "add a", "change the", "edit the", "fix the",
+          "component", "endpoint", "small bug", "lint*", "type hint*"
+        ],
+        "pt": [
+          "teste unitario", "testes unitarios", "escreva um teste", "script", "funcao",
+          "documenta*", "comentario*", "ajust*", "altera*", "adiciona*", "corrig*", "componente",
+          "estilo*", "troca*", "muda*", "edita*"
+        ]
+      }
+    },
+    "complex": {
+      "tier": 3,
+      "terms": {
+        "en": [
+          "refactor*", "debug*", "investigat*", "integrat*", "plan", "planning", "implement*",
+          "feature", "multiple files", "several files", "across the codebase", "performance",
+          "optimi*", "flaky", "race condition", "memory leak", "end to end", "e2e", "pipeline",
+          "deploy*", "authentication", "authorization", "oauth", "database", "schema",
+          "doesn't work", "does not work", "not working", "broken", "failing", "fails", "crash*",
+          "why does", "why is", "regression", "build a", "set up", "setup", "bug*"
+        ],
+        "pt": [
+          "refator*", "depura*", "investig*", "integra*", "planej*", "plano", "implementa*",
+          "funcionalidade", "varios arquivos", "otimiz*", "desempenho", "nao funciona",
+          "quebrad*", "quebrou", "falha*", "trava*", "banco de dados", "autenticacao",
+          "por que", "porque nao", "regressao", "configura*", "construa", "criar um app"
+        ]
+      }
+    },
+    "critical": {
+      "tier": 4,
+      "terms": {
+        "en": [
+          "architect*", "migrat*", "root cause", "rca", "incident*", "postmortem", "post mortem",
+          "system design", "design the system", "scalab*", "distributed", "concurren*",
+          "security audit", "security review", "threat model*", "rewrite", "redesign",
+          "data model*", "multi tenant", "zero downtime", "outage", "production is down",
+          "consistency", "trade offs", "tradeoffs"
+        ],
+        "pt": [
+          "arquitetura", "arquitetur*", "migra*", "causa raiz", "incidente*", "pos mortem",
+          "desenho de sistema", "escalabil*", "distribuid*", "concorrencia",
+          "auditoria de seguranca", "reescrever", "reescrita", "redesenh*", "modelo de dados",
+          "multi tenant", "fora do ar", "producao caiu"
+        ]
+      }
+    }
+  },
+  "structural": {
+    "file_extensions": [
+      "py", "js", "mjs", "cjs", "ts", "tsx", "jsx", "go", "rs", "java", "kt", "rb", "php",
+      "c", "cc", "cpp", "h", "hpp", "cs", "swift", "md", "mdx", "json", "yaml", "yml", "toml",
+      "sql", "sh", "css", "scss", "html", "vue", "svelte", "astro", "prisma", "tf"
+    ],
+    "file_paths": {"floors": [[2, 2], [4, 3]]},
+    "code_fence": {"floor": 2, "long_lines": 40, "long_floor": 3},
+    "multi_step_list": {"min_items": 3, "floor": 3},
+    "stack_trace": {"floor": 3},
+    "word_count": {"floors": [[60, 2], [150, 3]]}
+  }
+}
