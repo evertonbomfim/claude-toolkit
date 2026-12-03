@@ -13,7 +13,7 @@ jobs:
         shell: bash  # Git Bash on Windows, as Claude Code uses for hooks
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: bash plugins/token-efficiency/skills/preflight/scripts/smoke-test.sh
