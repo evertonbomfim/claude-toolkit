@@ -19,6 +19,7 @@ Its hook runs on every prompt of every user who installs it, so these hold every
 - **Prompt text stays in memory.** Persist `prompt_hash`, counts, tiers and matched policy terms only.
 - **Portable stdlib Python 3.9+** on macOS, Linux and Windows (Git Bash). Hooks start through `hooks/run-hook.sh`; stdin is read as UTF-8 bytes; files are written with `write_json_atomic`.
 - **One registration.** The plugin's `hooks/hooks.json` is the hook's only registration; a second copy would read the first copy's block as a resend.
+- **Prices are dated.** When updating `pricing` in `policy.json`, copy the rates from its `source` page and set `as_of`.
 - **Policy changes are measured.** Before committing a `policy.json` change, run `preflight.py backtest --candidate <file>` (samples must keep `false blocks 0`) and `preflight.py replay`.
 
 ## Adding a plugin

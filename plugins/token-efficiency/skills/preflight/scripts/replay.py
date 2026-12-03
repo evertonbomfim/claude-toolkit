@@ -83,7 +83,7 @@ def main():
         except (AttributeError, ValueError):
             pass
     policy = mp.load_policy()
-    files = [f for f in glob.glob(os.path.expanduser("~/.claude/projects/*/*.jsonl"))
+    files = [f for f in glob.glob(os.path.join(mp.projects_dir(), "*", "*.jsonl"))
              if EXCLUDE not in os.path.basename(f) or not EXCLUDE]
     files.sort(key=os.path.getmtime, reverse=True)
     rows = []

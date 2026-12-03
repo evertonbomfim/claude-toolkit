@@ -287,7 +287,8 @@ def tier_arg(value: str) -> int:
 
 PASSTHROUGH = {"backtest": (sys.executable, os.path.join(HERE, "backtest.py")),
                "test": ("bash", os.path.join(HERE, "smoke-test.sh")),
-               "replay": (sys.executable, os.path.join(HERE, "replay.py"))}
+               "replay": (sys.executable, os.path.join(HERE, "replay.py")),
+               "savings": (sys.executable, os.path.join(HERE, "savings.py"))}
 
 
 def main(argv=None) -> int:
@@ -334,6 +335,7 @@ def main(argv=None) -> int:
     sub.add_parser("off", help="kill switch").set_defaults(func=cmd_off)
     sub.add_parser("backtest", help="compare policy changes on sample prompts (see backtest.py -h)")
     sub.add_parser("test", help="run the smoke-test suite")
+    sub.add_parser("savings", help="estimated cost avoided by switching models (savings [--days 30] [--json])")
     sub.add_parser("replay", help="read-only: how would your last N sessions have been rated? (replay [N])")
 
     args = parser.parse_args(argv)

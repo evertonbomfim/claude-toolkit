@@ -182,6 +182,33 @@ EOF
 if grep -rqF "difference between let and const" "$TOKEN_EFFICIENCY_HOME"; then bad "raw prompt text found on disk"; else ok "no raw prompt text persisted"; fi
 grep -q '"prompt_hash"' "$TOKEN_EFFICIENCY_HOME/events.jsonl" && ok "events carry prompt_hash" || bad "prompt_hash missing"
 
+section "Savings estimate"
+# s1 was blocked on opus, then complied on haiku; s2 insisted and stayed on opus.
+# Haiku reply: 50k input + 10k output. Haiku: 50k*0.10 + 10k*0.50 = $0.01; Opus: 50k*4 + 10k*20 = $0.40.
+export CLAUDE_CONFIG_DIR="$T/claude"
+mkdir -p "$CLAUDE_CONFIG_DIR/projects/proj"
+cat > "$CLAUDE_CONFIG_DIR/projects/proj/s1.jsonl" <<'JSONL'
+{"type":"assistant","message":{"id":"m1","model":"claude-haiku-5-5","usage":{"input_tokens":50000,"output_tokens":3000}}}
+{"type":"assistant","message":{"id":"m1","model":"claude-haiku-5-5","usage":{"input_tokens":50000,"output_tokens":10000}}}
+{"type":"assistant","message":{"id":"m2","model":"claude-opus-5-5","usage":{"input_tokens":1000,"output_tokens":1000}}}
+{"type":"assistant","isSidechain":true,"message":{"id":"m3","model":"claude-haiku-5-5","usage":{"input_tokens":9999999,"output_tokens":0}}}
+JSONL
+printf '%s\n' '{"type":"assistant","message":{"id":"x1","model":"claude-opus-5-5","usage":{"input_tokens":1000,"output_tokens":500}}}' > "$CLAUDE_CONFIG_DIR/projects/proj/s2.jsonl"
+SAV="$("$PY" "$CLI" savings --json 2>&1)"
+check_sav() { printf '%s' "$SAV" | "$PY" -c "import json,sys; r=json.load(sys.stdin); sys.exit(0 if ($1) else 1)"; }
+check_sav 'abs(r["estimated_saving"] - 0.39) < 1e-9' && ok "saving = Opus price - Haiku price for the same tokens (\$0.39)" || bad "savings amount" "$SAV"
+check_sav 'r["moved_sessions"] == 1 and r["cheaper_replies"] == 1' && ok "one message counted once (last line wins, sidechain ignored)" || bad "savings dedupe" "$SAV"
+check_sav 'r["stayed_sessions"] >= 1 and r["insisted"] >= 1' && ok "insisted session counted as stayed, no saving" || bad "savings stayed" "$SAV"
+"$PY" "$CLI" savings | grep -q "Estimated saving:" && ok "savings text report" || bad "savings text report"
+"$PY" - "$HERE/savings.py" "$POLICY" <<'EOF2' && ok "Haiku long-context prices above 100k prompt tokens" || bad "long-context pricing"
+import importlib.util, json, sys
+spec = importlib.util.spec_from_file_location("s", sys.argv[1]); s = importlib.util.module_from_spec(spec); spec.loader.exec_module(s)
+row = json.load(open(sys.argv[2], encoding="utf-8"))["pricing"]["models"]["claude-haiku-5-5"]
+assert abs(s.usage_cost({"input_tokens": 100000, "output_tokens": 0}, row) - 0.01) < 1e-12
+assert abs(s.usage_cost({"input_tokens": 200000, "output_tokens": 0}, row) - 0.10) < 1e-12
+EOF2
+unset CLAUDE_CONFIG_DIR
+
 section "CLI and backtest"
 "$PY" "$CLI" stats --days 30 | grep -q "Compliance on resubmission" && ok "stats reports compliance" || bad "stats"
 "$PY" "$CLI" backtest --no-learned | grep -q "false blocks 0" && ok "backtest: no false blocks on samples" || bad "backtest"

@@ -47,6 +47,7 @@ Inside Claude Code: `/token-efficiency:preflight <command>`
 | --- | --- |
 | `status` | on or off, last decision, anything pending, learned rules |
 | `stats [--days 30]` | decisions, models, and how often you switched vs. insisted |
+| `savings [--days 30]` | estimated money saved: the same tokens priced on the cheaper model vs. the one you were on |
 | `check --prompt "..." --model opus` | how a message would be rated (dry run) |
 | `replay [N]` | how your last N real sessions would have been rated (read-only) |
 | `off` / `on` | turn it off or back on |
@@ -62,6 +63,14 @@ preflight() {
   python3 "$cli" "$@"
 }
 ```
+
+## Savings estimate
+
+`savings` reads your local session logs. For each session the preflight flagged, it prices every reply's real
+token usage twice: on the model that produced it and on the model you were on when flagged. Replies on a
+cheaper model count the difference. It assumes the bigger model would have used the same tokens, counts the
+main conversation only, and uses API list prices from `pricing` in `policy.json` (dated). On a Pro/Max plan
+read it as usage moved off the bigger model, not money.
 
 ## Privacy
 

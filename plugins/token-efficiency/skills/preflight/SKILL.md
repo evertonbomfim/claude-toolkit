@@ -1,7 +1,7 @@
 ---
 name: preflight
 description: Token-efficiency model preflight. Use when a prompt carries "[token-efficiency advisory]" or "[token-efficiency]" context, when the user asks about the preflight block, its status, stats or calibration, or wants to check a prompt, learn/forget a tier rule, replay past sessions, or turn the check on or off.
-argument-hint: "[status | stats | check --prompt \"...\" --model opus | pending | replay | off | on | -h]"
+argument-hint: "[status | stats | savings | check --prompt \"...\" --model opus | pending | replay | off | on | -h]"
 allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/preflight.py" *), Bash(python "${CLAUDE_SKILL_DIR}/scripts/preflight.py" *), Bash(py "${CLAUDE_SKILL_DIR}/scripts/preflight.py" *)
 ---
 
@@ -76,6 +76,8 @@ anything is pending, run `preflight.py pending` and follow what it prints.
 - `pending`: anything waiting for a justification or a haiku check
 - `resolve`, `learn`, `forget --index N`: the justification and learning loop
 - `replay [N]`: read-only, how the current policy would have rated your last N sessions
+- `savings [--days 30] [--json]`: estimated cost avoided: flagged sessions' real token usage priced on the
+  model they moved to vs the model they were flagged on (prices: `pricing` in `policy.json`)
 - `backtest [samples.jsonl] --candidate new-policy.json`: compare policy changes; `test`: smoke tests
 - `on` / `off`: kill switch (`~/.claude/token-efficiency/OFF`; `TOKEN_EFFICIENCY_OFF=1` also disables)
 

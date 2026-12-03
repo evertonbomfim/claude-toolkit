@@ -46,6 +46,12 @@ def te_home() -> str:
         os.path.expanduser("~"), ".claude", "token-efficiency")
 
 
+def projects_dir() -> str:
+    """Where Claude Code keeps session transcripts (honours CLAUDE_CONFIG_DIR)."""
+    config = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(os.path.expanduser("~"), ".claude")
+    return os.path.join(config, "projects")
+
+
 def policy_path() -> str:
     return os.environ.get("TOKEN_EFFICIENCY_POLICY") or os.path.join(SKILL_DIR, "policy.json")
 
