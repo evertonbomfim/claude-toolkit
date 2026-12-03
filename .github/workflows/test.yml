@@ -12,7 +12,7 @@ jobs:
       run:
         shell: bash  # Git Bash on Windows, as Claude Code uses for hooks
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
