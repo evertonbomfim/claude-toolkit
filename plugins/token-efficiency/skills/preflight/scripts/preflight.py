@@ -285,12 +285,17 @@ def tier_arg(value: str) -> int:
     return tier
 
 
-PASSTHROUGH = {"backtest": ("python3", os.path.join(HERE, "backtest.py")),
+PASSTHROUGH = {"backtest": (sys.executable, os.path.join(HERE, "backtest.py")),
                "test": ("bash", os.path.join(HERE, "smoke-test.sh")),
-               "replay": ("python3", os.path.join(HERE, "replay.py"))}
+               "replay": (sys.executable, os.path.join(HERE, "replay.py"))}
 
 
 def main(argv=None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # Windows consoles may not be UTF-8
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] in PASSTHROUGH:
         return subprocess.call([*PASSTHROUGH[argv[0]], *argv[1:]])

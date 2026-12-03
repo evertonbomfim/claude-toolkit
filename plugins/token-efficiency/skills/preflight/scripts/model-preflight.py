@@ -26,6 +26,10 @@ from datetime import datetime, timezone
 SCRIPTS_DIR = os.path.dirname(os.path.realpath(__file__))
 SKILL_DIR = os.path.dirname(SCRIPTS_DIR)
 REPORT_CLI = os.path.join(SCRIPTS_DIR, "preflight.py")
+# How Claude should invoke the CLI: `python3` is not a reliable name on Windows,
+# so use the interpreter that is running this hook there.
+CLI_COMMAND = (f'"{sys.executable}" "{REPORT_CLI}"' if os.name == "nt" and sys.executable
+               else f'python3 "{REPORT_CLI}"')
 
 MAX_SESSIONS = 200
 MAX_PENDING = 20
@@ -95,7 +99,14 @@ def write_text_atomic(path: str, text: str) -> None:
             f.write(text)
             f.flush()
             os.fsync(f.fileno())
-        os.replace(tmp, path)
+        for attempt in range(5):
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError:  # Windows: target briefly open elsewhere
+                if attempt == 4:
+                    raise
+                time.sleep(0.05)
     except BaseException:
         try:
             os.unlink(tmp)
@@ -617,7 +628,7 @@ def block_message(verdict: str, cls: dict, model_info: dict, mtier: int, policy:
         f"  Recommended: {rec['command']}" + (f"  ({rec['note']})" if rec["note"] else "")
         + ", then resend the same prompt.",
         "  Keep the current model: resend the exact same prompt (it always passes) or add !keep.",
-        f"  Turn the preflight off: python3 \"{REPORT_CLI}\" off",
+        f"  Turn the preflight off: {CLI_COMMAND} off",
     ])
 
 
@@ -634,7 +645,7 @@ def advisory_context(cls: dict, model_info: dict, mtier: int, policy: dict) -> s
         f"If it rates tier <= {cls['task_tier']}: tell the user in one line and suggest {rec['command']} "
         "(or the model for the subagent's tier), then wait until they switch or say proceed. "
         "If it rates higher: proceed silently. Either way close it with: "
-        f"python3 \"{REPORT_CLI}\" resolve --tier <N> --reason \"<short reason>\"."
+        f"{CLI_COMMAND} resolve --tier <N> --reason \"<short reason>\"."
     )
 
 
@@ -647,8 +658,8 @@ def insisted_context(item: dict, policy: dict) -> str:
         "numbered list, why they kept this model: 1) hidden complexity, 2) maximum quality needed, "
         "3) a cheaper model failed before, 4) intentional model comparison, 5) accidental default. "
         "Record the answer: for a recurring domain pattern run "
-        f"python3 \"{REPORT_CLI}\" learn --terms \"term1,term2\" --min-tier <N> --reason \"<why>\"; "
-        f"otherwise python3 \"{REPORT_CLI}\" resolve --reason \"<choice>\". "
+        f"{CLI_COMMAND} learn --terms \"term1,term2\" --min-tier <N> --reason \"<why>\"; "
+        f"otherwise {CLI_COMMAND} resolve --reason \"<choice>\". "
         f"If the answer is 5 (accidental default), suggest {rec['command']} and wait; "
         "otherwise do the task right after recording."
     )
@@ -801,7 +812,7 @@ def main() -> None:
     try:
         if is_disabled():
             return
-        raw = sys.stdin.read()
+        raw = sys.stdin.buffer.read().decode("utf-8", errors="replace")  # not the locale codec
         try:
             payload = json.loads(raw) if raw.strip() else None
         except ValueError:

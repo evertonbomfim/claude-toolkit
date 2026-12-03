@@ -28,7 +28,12 @@ Restart Claude Code (or start a new session) and it's active. Update later with
 
 ## Requirements
 
-macOS or Linux with `python3` (3.9+) on the PATH. No other dependencies.
+Python 3.9+ and nothing else.
+
+- macOS / Linux: `python3` on the PATH.
+- Windows: Python from python.org or the Microsoft Store (`python` or `py`), plus
+  [Git for Windows](https://git-scm.com/downloads/win), which Claude Code uses to run hooks.
+  Without Git Bash the plugin stays inactive (your messages still go through).
 
 ## License
 

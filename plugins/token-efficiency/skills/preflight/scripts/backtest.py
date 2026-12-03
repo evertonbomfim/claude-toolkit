@@ -80,6 +80,11 @@ def report(name: str, results: list[dict], samples: list[dict]) -> None:
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):  # Windows consoles may not be UTF-8
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("samples", nargs="?", default=os.path.join(os.path.dirname(HERE), "samples.jsonl"))
     parser.add_argument("--baseline", default=mp.policy_path(), help="policy to compare against")

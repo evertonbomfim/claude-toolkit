@@ -10,6 +10,7 @@ import glob
 import importlib.util
 import json
 import os
+import re
 import sys
 from collections import Counter
 
@@ -23,7 +24,8 @@ EXCLUDE = sys.argv[sys.argv.index("--exclude") + 1] if "--exclude" in sys.argv \
     else os.environ.get("CLAUDE_CODE_SESSION_ID", "")
 # Effort is not recorded in old transcripts: assume the current setting.
 EFFORT = mp.detect_model({"cwd": os.getcwd()}, {}, {})["effort"]
-HOME_PREFIX = os.path.expanduser("~").replace("/", "-") + "-"
+# Claude Code names project folders after the path with non-alphanumerics as "-".
+HOME_PREFIX = re.sub(r"[^A-Za-z0-9]", "-", os.path.expanduser("~")) + "-"
 SKIP_PREFIXES = ("<command-name>", "<local-command", "<command-message>", "Caveat:", "<system-reminder>",
                  "[Request interrupted", "<bash-", "<user-prompt-submit-hook>", "<task-notification>")
 
@@ -75,6 +77,11 @@ def first_eligible(path, policy):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):  # Windows consoles may not be UTF-8
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     policy = mp.load_policy()
     files = [f for f in glob.glob(os.path.expanduser("~/.claude/projects/*/*.jsonl"))
              if EXCLUDE not in os.path.basename(f) or not EXCLUDE]

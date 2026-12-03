@@ -2,7 +2,7 @@
 name: preflight
 description: Token-efficiency model preflight. Use when a prompt carries "[token-efficiency advisory]" or "[token-efficiency]" context, when the user asks about the preflight block, its status, stats or calibration, or wants to check a prompt, learn/forget a tier rule, replay past sessions, or turn the check on or off.
 argument-hint: "[status | stats | check --prompt \"...\" --model opus | pending | replay | off | on | -h]"
-allowed-tools: Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/preflight.py *)
+allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/preflight.py" *), Bash(python "${CLAUDE_SKILL_DIR}/scripts/preflight.py" *), Bash(py "${CLAUDE_SKILL_DIR}/scripts/preflight.py" *)
 ---
 
 # Token-efficiency preflight
@@ -11,8 +11,9 @@ The plugin's `UserPromptSubmit` hook (zero API cost) rates the first prompt of e
 from tier 1 to 4 and compares it with the active model's tier. This skill covers the parts
 the hook cannot do alone: the haiku scope check, the justification loop and the commands.
 
-CLI: `python3 ${CLAUDE_SKILL_DIR}/scripts/preflight.py <command>`. Hook messages give the
-same script by its absolute path.
+CLI: `python3 "${CLAUDE_SKILL_DIR}/scripts/preflight.py" <command>`. On Windows use `python`
+(or `py` if `python` is missing) instead of `python3`. Hook messages give the exact command
+for this machine; prefer it when present.
 
 ## Invoked by the user with arguments
 

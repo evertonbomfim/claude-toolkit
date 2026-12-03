@@ -7,7 +7,8 @@ real work. It runs locally: no API calls, no tokens, about 35 ms per message.
 /plugin install token-efficiency --marketplace evertonbomfim/claude-toolkit
 ```
 
-Needs macOS or Linux with `python3` (3.9+). Start a new session after installing.
+Needs Python 3.9+. On Windows, also [Git for Windows](https://git-scm.com/downloads/win)
+(Claude Code runs hooks through Git Bash). Start a new session after installing.
 
 ## How it works
 
